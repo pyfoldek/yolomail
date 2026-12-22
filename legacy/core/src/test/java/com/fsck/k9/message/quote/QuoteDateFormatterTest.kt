@@ -28,7 +28,7 @@ class QuoteDateFormatterTest {
         display = DisplaySettings(),
         network = NetworkSettings(),
         notification = NotificationPreference(),
-        privacy = PrivacySettings(),
+        privacy = PrivacySettings(isHideTimeZone = false),
         platformConfigProvider = FakePlatformConfigProvider(),
 
     )

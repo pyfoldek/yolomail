@@ -219,7 +219,7 @@ public class MessageBuilderTest extends RobolectricTest {
                 new NetworkSettings(),
                 new NotificationPreference(),
                 new DisplaySettings(),
-                new PrivacySettings(),
+                new PrivacySettings(false, false, false),
                 new DebuggingSettings(true,false,false),
                 new InteractionSettings()
             );
