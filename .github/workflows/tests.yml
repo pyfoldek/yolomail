@@ -1,0 +1,43 @@
+name: Tests
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        tasks:
+          - ':legacy:core:testDebugUnitTest'
+          - ':legacy:ui:base:testDebugUnitTest :legacy:ui:legacy:testDebugUnitTest'
+          - ':app-thunderbird:testFossDebugUnitTest'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/disk-cleanup
+
+      - uses: ./.github/actions/setup-gradle
+
+      - name: Limit memory
+        run: |
+          mkdir -p ~/.gradle
+          cat >> ~/.gradle/gradle.properties <<'PROPS'
+          org.gradle.workers.max=2
+          org.gradle.jvmargs=-Xmx4g -XX:MaxMetaspaceSize=1200m -Dfile.encoding=UTF-8 -XX:+UseParallelGC
+          PROPS
+
+      - name: Test
+        run: ./gradlew --no-daemon --continue ${{ matrix.tasks }}
