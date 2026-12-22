@@ -1,0 +1,43 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: ./.github/actions/disk-cleanup
+
+      - uses: ./.github/actions/setup-gradle
+
+      # The project asks for 10 GB, which doesn't fit on the runners of private repositories.
+      - name: Limit memory
+        run: |
+          mkdir -p ~/.gradle
+          cat >> ~/.gradle/gradle.properties <<'PROPS'
+          org.gradle.workers.max=2
+          org.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1200m -Dfile.encoding=UTF-8 -XX:+UseParallelGC
+          PROPS
+
+      - name: Build
+        run: ./gradlew --no-daemon --continue :core:yolo:testDebugUnitTest :app-thunderbird:assembleFossDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: yolomail-debug-apk
+          path: app-thunderbird/build/outputs/apk/foss/debug/*.apk
+          if-no-files-found: error

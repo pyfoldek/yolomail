@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon
+    xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/yolo_launcher_background" />
+    <foreground>
+        <inset
+            android:drawable="@drawable/yolo_logo"
+            android:inset="27%"
+            />
+    </foreground>
+    <monochrome>
+        <inset
+            android:drawable="@drawable/yolo_logo"
+            android:inset="27%"
+            />
+    </monochrome>
+</adaptive-icon>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="widget_padding">8dp</dimen>
+    <dimen name="highlight_radius">48dp</dimen>
+
+    <dimen name="message_view_pager_page_margin">16dp</dimen>
+    <dimen name="messageListSwipeThreshold">72dp</dimen>
+    <dimen name="messageListSwipeIconPadding">24dp</dimen>
+    <dimen name="messageListSwipeTextPadding">12dp</dimen>
+
+    <dimen name="messageListStartKeyline">76dp</dimen>
+    <dimen name="messageListContactPictureSize">52dp</dimen>
+    <dimen name="messageListHorizontalPadding">12dp</dimen>
+
+    <!-- Message list density: compact -->
+    <dimen name="messageListCompactVerticalPadding">6dp</dimen>
+    <dimen name="messageListCompactTextViewMargin">0dp</dimen>
+    <item name="messageListCompactLineSpacingMultiplier" format="float" type="dimen">1.0</item>
+
+    <!-- Message list density: default -->
+    <dimen name="messageListDefaultVerticalPadding">10dp</dimen>
+    <dimen name="messageListDefaultTextViewMargin">1dp</dimen>
+    <item name="messageListDefaultLineSpacingMultiplier" format="float" type="dimen">1.1</item>
+
+    <!-- Message list density: relaxed -->
+    <dimen name="messageListRelaxedTextViewMargin">4dp</dimen>
+    <dimen name="messageListRelaxedVerticalPadding">16dp</dimen>
+    <item name="messageListRelaxedLineSpacingMultiplier" format="float" type="dimen">1.2</item>
+
+    <dimen name="fakeAlignImageTopToTextTopPadding">2dp</dimen>
+
+    <dimen name="floatingActionButtonMargin">16dp</dimen>
+    <!-- Height of FloatingActionButton (56dp) plus two times floatingActionButtonMargin -->
+    <dimen name="floatingActionButtonSpacing">96dp</dimen>
+
+    <!-- Edit Identity -->
+    <dimen name="edit_identity_screen_padding">16dp</dimen>
+    <dimen name="edit_identity_screen_signature_layout_spacing">8dp</dimen>
+
+    <!-- YoloMail cards -->
+    <dimen name="yoloCardMargin">8dp</dimen>
+    <dimen name="yoloCardGap">2dp</dimen>
+    <dimen name="yoloCardRadius">24dp</dimen>
+    <dimen name="yoloBottomBarHeight">68dp</dimen>
+    <dimen name="yoloBottomBarMargin">10dp</dimen>
+</resources>
