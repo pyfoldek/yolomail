@@ -39,9 +39,9 @@ class BottomBar(context: Context, attributes: AttributeSet) : LinearLayout(conte
         setPadding(inset, inset, inset, inset)
         background = GradientDrawable().apply {
             cornerRadius = dp(100).toFloat()
-            setColor(color(MaterialR.attr.colorSurfaceContainerHigh))
+            setColor(DOCK)
+            setStroke(dp(2), if (isDark()) LINE_ON_DARK else INK)
         }
-        elevation = dp(6).toFloat()
         // Keep taps next to a tab from reaching the message below.
         isClickable = true
         Tab.entries.forEach { addView(createTab(it), LayoutParams(0, LayoutParams.MATCH_PARENT, 1f)) }
@@ -49,7 +49,7 @@ class BottomBar(context: Context, attributes: AttributeSet) : LinearLayout(conte
 
     private fun createTab(tab: Tab) = LinearLayout(context).apply {
         val isCurrent = tab == Tab.Mail
-        val foreground = color(if (isCurrent) MaterialR.attr.colorOnSecondaryContainer else MaterialR.attr.colorOnSurfaceVariant)
+        val foreground = if (isCurrent) INK else android.graphics.Color.WHITE
         orientation = VERTICAL
         gravity = Gravity.CENTER
         background = tabBackground(isCurrent)
@@ -85,10 +85,12 @@ class BottomBar(context: Context, attributes: AttributeSet) : LinearLayout(conte
         }
         return RippleDrawable(
             ColorStateList.valueOf(color(AppCompatR.attr.colorControlHighlight)),
-            if (isCurrent) pill(color(MaterialR.attr.colorSecondaryContainer)) else null,
+            if (isCurrent) pill(android.graphics.Color.WHITE) else null,
             pill(android.graphics.Color.WHITE),
         )
     }
+
+    private fun isDark() = !MaterialColors.isColorLight(color(MaterialR.attr.colorSurfaceContainer))
 
     private fun color(attribute: Int) = MaterialColors.getColor(this, attribute)
 
@@ -96,6 +98,12 @@ class BottomBar(context: Context, attributes: AttributeSet) : LinearLayout(conte
         android.util.TypedValue().also { context.theme.resolveAttribute(attribute, it, true) }.resourceId
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
+
+    private companion object {
+        const val DOCK = 0xFF1C1C1C.toInt()
+        const val INK = 0xFF141414.toInt()
+        const val LINE_ON_DARK = 0xFFEDEDED.toInt()
+    }
 
     private object ButtonRole : AccessibilityDelegate() {
         override fun onInitializeAccessibilityNodeInfo(host: android.view.View, info: AccessibilityNodeInfo) {

@@ -11,6 +11,7 @@
     app:chipEndPadding="10dp"
     app:chipMinHeight="42dp"
     app:chipStartPadding="10dp"
-    app:chipStrokeWidth="0dp"
+    app:chipStrokeColor="?attr/colorOnSurface"
+    app:chipStrokeWidth="2dp"
     app:shapeAppearance="@style/ShapeAppearance.Material3.Corner.Full"
     />

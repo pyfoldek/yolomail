@@ -1,5 +1,6 @@
 package net.thunderbird.components.ui.bolt.atom.card
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.padding
@@ -8,6 +9,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import net.thunderbird.components.ui.bolt.PreviewWithThemes
 import net.thunderbird.components.ui.bolt.atom.text.TextBodyMedium
 import net.thunderbird.components.ui.bolt.theme.BoltTheme
@@ -28,6 +30,7 @@ fun CardFilled(
             shape = shape,
             colors = colors.toMaterial3CardColors(),
             elevation = elevation.toMaterial3CardElevation(),
+            border = BorderStroke(2.dp, BoltTheme.colors.onSurface),
             content = content,
         )
     } else {
@@ -36,6 +39,7 @@ fun CardFilled(
             shape = shape,
             colors = colors.toMaterial3CardColors(),
             elevation = elevation.toMaterial3CardElevation(),
+            border = BorderStroke(2.dp, BoltTheme.colors.onSurface),
             content = content,
         )
     }

@@ -5,6 +5,7 @@ import android.graphics.drawable.GradientDrawable
 import android.view.View
 import androidx.annotation.ColorInt
 import androidx.annotation.DimenRes
+import com.google.android.material.color.MaterialColors
 import com.google.android.material.imageview.ShapeableImageView
 import org.pyfold.yolomail.core.YoloPrefs
 
@@ -15,9 +16,16 @@ internal object YoloShapes {
 
     fun radius(resources: Resources, @DimenRes radius: Int): Float = resources.getDimension(radius) * YoloPrefs.cornerScale
 
+    /** The line around cards: ink on light, almost white on dark. */
+    fun outline(view: View, shape: GradientDrawable) {
+        val width = (2 * view.resources.displayMetrics.density).toInt()
+        shape.setStroke(width, MaterialColors.getColor(view, com.google.android.material.R.attr.colorOnSurface))
+    }
+
     /** Turns [view] into a card that also clips its ripple. Returns the background so its colour can be changed. */
     fun card(view: View, @DimenRes radius: Int): GradientDrawable {
         val background = GradientDrawable().apply { cornerRadius = radius(view.resources, radius) }
+        outline(view, background)
         view.background = background
         view.clipToOutline = true
         return background

@@ -1,5 +1,6 @@
 package net.thunderbird.components.ui.bolt.atom.button
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Button as Material3Button
@@ -9,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import net.thunderbird.components.ui.bolt.PreviewWithThemes
 import net.thunderbird.components.ui.bolt.atom.icon.Icon
 import net.thunderbird.components.ui.bolt.theme.BoltTheme
@@ -30,7 +32,8 @@ fun ButtonFilled(
         enabled = enabled,
         shape = shape.shape,
         colors = colors.toMaterial3Colors(),
-        border = shape.borderStroke?.toMaterial3BorderStroke(),
+        border = shape.borderStroke?.toMaterial3BorderStroke()
+            ?: BorderStroke(2.dp, BoltTheme.colors.onSurface),
         contentPadding = contentPadding,
     ) {
         icon?.let {

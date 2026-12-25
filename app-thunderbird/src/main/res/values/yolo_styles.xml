@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="TextAppearance.Yolo.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
-        <item name="android:textSize">26sp</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:fontFamily">@font/wide</item>
+        <item name="fontFamily">@font/wide</item>
         <item name="android:letterSpacing">0.005</item>
     </style>
 
     <style name="TextAppearance.Yolo.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
-        <item name="android:textSize">23sp</item>
+        <item name="android:textSize">20sp</item>
+        <item name="android:fontFamily">@font/wide</item>
+        <item name="fontFamily">@font/wide</item>
         <item name="android:letterSpacing">0.005</item>
     </style>
 

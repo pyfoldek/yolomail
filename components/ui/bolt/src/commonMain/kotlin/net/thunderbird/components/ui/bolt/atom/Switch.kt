@@ -1,10 +1,12 @@
 package net.thunderbird.components.ui.bolt.atom
 
 import androidx.compose.material3.Switch as Material3Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import net.thunderbird.components.ui.bolt.PreviewWithThemes
+import net.thunderbird.components.ui.bolt.theme.BoltTheme
 
 @Composable
 fun Switch(
@@ -18,6 +20,11 @@ fun Switch(
         onCheckedChange = onCheckedChange,
         modifier = modifier,
         enabled = enabled,
+        colors = SwitchDefaults.colors(
+            checkedBorderColor = BoltTheme.colors.onSurface,
+            uncheckedBorderColor = BoltTheme.colors.onSurface,
+            uncheckedThumbColor = BoltTheme.colors.onSurface,
+        ),
     )
 }
 
