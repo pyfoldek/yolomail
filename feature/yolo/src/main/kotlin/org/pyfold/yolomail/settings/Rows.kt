@@ -2,6 +2,7 @@ package org.pyfold.yolomail.settings
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -46,6 +47,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.k9mail.core.ui.legacy.designsystem.atom.icon.Icons
 import kotlin.math.roundToInt
+import net.thunderbird.components.ui.bolt.atom.Outline
 import org.pyfold.yolomail.core.YoloAccent
 
 @Composable
@@ -53,6 +55,7 @@ internal fun Group(content: @Composable ColumnScope.() -> Unit) {
     Surface(
         shape = MaterialTheme.shapes.large,
         color = MaterialTheme.colorScheme.surfaceContainer,
+        border = if (Outline.isVisible) BorderStroke(2.dp, MaterialTheme.colorScheme.onSurface) else null,
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(vertical = 6.dp), content = content)

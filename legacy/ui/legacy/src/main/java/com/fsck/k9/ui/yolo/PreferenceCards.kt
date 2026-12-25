@@ -14,6 +14,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.fsck.k9.ui.R
 import com.google.android.material.R as MaterialR
 import com.google.android.material.color.MaterialColors
+import org.pyfold.yolomail.core.YoloPrefs
 
 /** Draws every group of settings on one rounded card. */
 fun PreferenceFragmentCompat.showGroupsAsCards() {
@@ -29,7 +30,7 @@ private class PreferenceCards(list: RecyclerView) : RecyclerView.ItemDecoration(
         setColor(MaterialColors.getColor(list, MaterialR.attr.colorSurfaceContainer))
         YoloShapes.outline(list, this)
     }
-    private val line = (2 * list.resources.displayMetrics.density).toInt()
+    private val line = if (YoloPrefs.material) 0 else (2 * list.resources.displayMetrics.density).toInt()
 
     override fun getItemOffsets(outRect: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
         outRect.set(margin, 0, margin, 0)

@@ -9,6 +9,7 @@ import com.fsck.k9.ui.yolo.MailFilter
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.textview.MaterialTextView
+import org.pyfold.yolomail.core.YoloPrefs
 
 /** Search field, quick filters and the text shown when there are no messages. */
 class HeaderViewHolder private constructor(
@@ -29,6 +30,7 @@ class HeaderViewHolder private constructor(
             (inflater.inflate(R.layout.yolo_filter_chip, group, false) as Chip).apply {
                 id = View.generateViewId()
                 setText(filter.title)
+                if (YoloPrefs.material) chipStrokeWidth = 0f
                 setOnClickListener { onFilterClick(filter) }
                 group.addView(this)
             }

@@ -48,4 +48,15 @@
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">34dp</item>
     </style>
+
+    <!-- Titles of the previous Material look -->
+    <style name="TextAppearance.YoloCalm.HeadlineSmall" parent="TextAppearance.Material3.HeadlineSmall">
+        <item name="android:textSize">26sp</item>
+        <item name="android:letterSpacing">0.005</item>
+    </style>
+
+    <style name="TextAppearance.YoloCalm.TitleLarge" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textSize">23sp</item>
+        <item name="android:letterSpacing">0.005</item>
+    </style>
 </resources>

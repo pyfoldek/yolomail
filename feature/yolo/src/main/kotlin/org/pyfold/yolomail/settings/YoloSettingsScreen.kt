@@ -34,6 +34,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import app.k9mail.core.ui.legacy.designsystem.atom.icon.Icons
 import com.fsck.k9.ui.base.LockActivity
+import net.thunderbird.components.ui.bolt.atom.Outline
 import net.thunderbird.core.preference.AppTheme
 import net.thunderbird.core.preference.GeneralSettingsManager
 import net.thunderbird.core.preference.display.visualSettings.message.list.UiDensity
@@ -141,6 +142,17 @@ private fun HomePage(onOpen: (SettingsPage) -> Unit) {
 private fun LookPage(generalSettingsManager: GeneralSettingsManager, onLookChange: () -> Unit) {
     val display = generalSettingsManager.getConfig().display
     Group {
+        Setting(R.string.yolo_design) {
+            Choice(
+                options = listOf(false to stringResource(R.string.yolo_design_new), true to "Material"),
+                initial = YoloPrefs.material,
+                onSelect = {
+                    YoloPrefs.material = it
+                    Outline.isVisible = !it
+                    onLookChange()
+                },
+            )
+        }
         Setting(R.string.yolo_accent) {
             AccentPicker(
                 accents = YoloAccent.entries.filter {

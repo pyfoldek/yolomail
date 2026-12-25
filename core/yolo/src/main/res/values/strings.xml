@@ -63,6 +63,8 @@
     <string name="yolo_theme_system">System</string>
     <string name="yolo_theme_light">Light</string>
     <string name="yolo_theme_dark">Dark</string>
+    <string name="yolo_design">Design</string>
+    <string name="yolo_design_new">New</string>
     <string name="yolo_pure_black">Pure black</string>
     <string name="yolo_pure_black_hint">Saves battery on OLED screens, dark theme only</string>
     <string name="yolo_corners">Corner rounding</string>

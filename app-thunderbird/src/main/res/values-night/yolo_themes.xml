@@ -27,4 +27,30 @@
     <style name="Theme.Yolo.Sky.DayNightBlack" parent="Theme.Yolo.Sky.Black" />
     <style name="Theme.Yolo.System.DayNight" parent="Theme.Yolo.System.Dark" />
     <style name="Theme.Yolo.System.DayNightBlack" parent="Theme.Yolo.System.Black" />
+    <style name="Theme.Yolo.CalmViolet.DayNight" parent="Theme.Yolo.CalmViolet.Dark" />
+    <style name="Theme.Yolo.CalmViolet.DayNightBlack" parent="Theme.Yolo.CalmViolet.Black" />
+    <style name="Theme.Yolo.CalmIndigo.DayNight" parent="Theme.Yolo.CalmIndigo.Dark" />
+    <style name="Theme.Yolo.CalmIndigo.DayNightBlack" parent="Theme.Yolo.CalmIndigo.Black" />
+    <style name="Theme.Yolo.CalmOcean.DayNight" parent="Theme.Yolo.CalmOcean.Dark" />
+    <style name="Theme.Yolo.CalmOcean.DayNightBlack" parent="Theme.Yolo.CalmOcean.Black" />
+    <style name="Theme.Yolo.CalmForest.DayNight" parent="Theme.Yolo.CalmForest.Dark" />
+    <style name="Theme.Yolo.CalmForest.DayNightBlack" parent="Theme.Yolo.CalmForest.Black" />
+    <style name="Theme.Yolo.CalmLime.DayNight" parent="Theme.Yolo.CalmLime.Dark" />
+    <style name="Theme.Yolo.CalmLime.DayNightBlack" parent="Theme.Yolo.CalmLime.Black" />
+    <style name="Theme.Yolo.CalmAmber.DayNight" parent="Theme.Yolo.CalmAmber.Dark" />
+    <style name="Theme.Yolo.CalmAmber.DayNightBlack" parent="Theme.Yolo.CalmAmber.Black" />
+    <style name="Theme.Yolo.CalmOrange.DayNight" parent="Theme.Yolo.CalmOrange.Dark" />
+    <style name="Theme.Yolo.CalmOrange.DayNightBlack" parent="Theme.Yolo.CalmOrange.Black" />
+    <style name="Theme.Yolo.CalmPink.DayNight" parent="Theme.Yolo.CalmPink.Dark" />
+    <style name="Theme.Yolo.CalmPink.DayNightBlack" parent="Theme.Yolo.CalmPink.Black" />
+    <style name="Theme.Yolo.CalmCherry.DayNight" parent="Theme.Yolo.CalmCherry.Dark" />
+    <style name="Theme.Yolo.CalmCherry.DayNightBlack" parent="Theme.Yolo.CalmCherry.Black" />
+    <style name="Theme.Yolo.CalmOrchid.DayNight" parent="Theme.Yolo.CalmOrchid.Dark" />
+    <style name="Theme.Yolo.CalmOrchid.DayNightBlack" parent="Theme.Yolo.CalmOrchid.Black" />
+    <style name="Theme.Yolo.CalmGraphite.DayNight" parent="Theme.Yolo.CalmGraphite.Dark" />
+    <style name="Theme.Yolo.CalmGraphite.DayNightBlack" parent="Theme.Yolo.CalmGraphite.Black" />
+    <style name="Theme.Yolo.CalmSky.DayNight" parent="Theme.Yolo.CalmSky.Dark" />
+    <style name="Theme.Yolo.CalmSky.DayNightBlack" parent="Theme.Yolo.CalmSky.Black" />
+    <style name="Theme.Yolo.CalmSystem.DayNight" parent="Theme.Yolo.CalmSystem.Dark" />
+    <style name="Theme.Yolo.CalmSystem.DayNightBlack" parent="Theme.Yolo.CalmSystem.Black" />
 </resources>

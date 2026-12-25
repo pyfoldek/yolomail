@@ -18,6 +18,8 @@ object YoloPrefs {
     }
 
     // Appearance
+    /** The Material look from before the outlines. */
+    var material: Boolean by flag("material", false)
     var accent: YoloAccent
         get() = YoloAccent.entries.firstOrNull { it.name == string("accent") } ?: YoloAccent.Violet
         set(value) = put("accent", value.name)
@@ -68,7 +70,7 @@ object YoloPrefs {
 
     /** Changes whenever a visible activity has to be rebuilt to show the current appearance. */
     val look: String
-        get() = "$accent|$pureBlack|$squareAvatars|$showBottomBar|$showFilters|$cornerScale|$textScale|$hideScreen|$appLock"
+        get() = "$material|$accent|$pureBlack|$squareAvatars|$showBottomBar|$showFilters|$cornerScale|$textScale|$hideScreen|$appLock"
 
     private fun string(key: String) = prefs?.getString(key, null)
     private fun put(key: String, value: String) = edit { putString(key, value) }

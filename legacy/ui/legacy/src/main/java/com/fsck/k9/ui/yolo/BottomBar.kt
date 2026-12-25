@@ -21,6 +21,7 @@ import com.google.android.material.R as MaterialR
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.textview.MaterialTextView
 import org.pyfold.yolomail.core.R as YoloR
+import org.pyfold.yolomail.core.YoloPrefs
 
 /** Floating pill with the four main places of the app. */
 class BottomBar(context: Context, attributes: AttributeSet) : LinearLayout(context, attributes) {
@@ -39,9 +40,14 @@ class BottomBar(context: Context, attributes: AttributeSet) : LinearLayout(conte
         setPadding(inset, inset, inset, inset)
         background = GradientDrawable().apply {
             cornerRadius = dp(100).toFloat()
-            setColor(DOCK)
-            setStroke(dp(2), if (isDark()) LINE_ON_DARK else INK)
+            if (YoloPrefs.material) {
+                setColor(color(MaterialR.attr.colorSurfaceContainerHigh))
+            } else {
+                setColor(DOCK)
+                setStroke(dp(2), if (isDark()) LINE_ON_DARK else INK)
+            }
         }
+        if (YoloPrefs.material) elevation = dp(6).toFloat()
         // Keep taps next to a tab from reaching the message below.
         isClickable = true
         Tab.entries.forEach { addView(createTab(it), LayoutParams(0, LayoutParams.MATCH_PARENT, 1f)) }
@@ -49,7 +55,11 @@ class BottomBar(context: Context, attributes: AttributeSet) : LinearLayout(conte
 
     private fun createTab(tab: Tab) = LinearLayout(context).apply {
         val isCurrent = tab == Tab.Mail
-        val foreground = if (isCurrent) INK else android.graphics.Color.WHITE
+        val foreground = when {
+            !YoloPrefs.material -> if (isCurrent) INK else android.graphics.Color.WHITE
+            isCurrent -> color(MaterialR.attr.colorOnSecondaryContainer)
+            else -> color(MaterialR.attr.colorOnSurfaceVariant)
+        }
         orientation = VERTICAL
         gravity = Gravity.CENTER
         background = tabBackground(isCurrent)
@@ -85,10 +95,13 @@ class BottomBar(context: Context, attributes: AttributeSet) : LinearLayout(conte
         }
         return RippleDrawable(
             ColorStateList.valueOf(color(AppCompatR.attr.colorControlHighlight)),
-            if (isCurrent) pill(android.graphics.Color.WHITE) else null,
+            if (isCurrent) pill(currentTabColor()) else null,
             pill(android.graphics.Color.WHITE),
         )
     }
+
+    private fun currentTabColor() =
+        if (YoloPrefs.material) color(MaterialR.attr.colorSecondaryContainer) else android.graphics.Color.WHITE
 
     private fun isDark() = !MaterialColors.isColorLight(color(MaterialR.attr.colorSurfaceContainer))
 

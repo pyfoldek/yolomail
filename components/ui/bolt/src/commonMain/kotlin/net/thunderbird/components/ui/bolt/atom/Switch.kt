@@ -20,7 +20,7 @@ fun Switch(
         onCheckedChange = onCheckedChange,
         modifier = modifier,
         enabled = enabled,
-        colors = SwitchDefaults.colors(
+        colors = if (!Outline.isVisible) SwitchDefaults.colors() else SwitchDefaults.colors(
             checkedBorderColor = BoltTheme.colors.onSurface,
             uncheckedBorderColor = BoltTheme.colors.onSurface,
             uncheckedThumbColor = BoltTheme.colors.onSurface,

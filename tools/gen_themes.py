@@ -6,6 +6,7 @@ Run from the repository root: python3 tools/gen_themes.py
 import os, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import calm
 import paints
 
 PRESETS = [
@@ -71,13 +72,19 @@ def write(d, name, body):
     with open(os.path.join(OUT, d, name), "w") as f: f.write(HEAD + body + "</resources>\n")
 
 day, night, v31 = "", "", ""
-names = [n for n, _ in PRESETS] + ["System"]
-for n, seed in PRESETS:
-    for m in ("Light", "Dark", "Black"):
-        day += style("Theme.Yolo.%s.%s" % (n, m), "Theme.Thunderbird." + ("Light" if m == "Light" else "Dark"), roles(seed, m))
+accents = [n for n, _ in PRESETS] + ["System"]
+# The previous Material look: soft tones and the usual font in titles.
+CALM_TEXT = {"textAppearance" + n: "@style/TextAppearance.YoloCalm." + n for n in ("HeadlineSmall", "TitleLarge")}
+def base(m): return "Theme.Thunderbird." + ("Light" if m == "Light" else "Dark")
 for m in ("Light", "Dark", "Black"):
+    for n, seed in PRESETS:
+        day += style("Theme.Yolo.%s.%s" % (n, m), base(m), roles(seed, m))
+        day += style("Theme.Yolo.Calm%s.%s" % (n, m), base(m), {**calm.roles(seed, m), **CALM_TEXT})
     day += style("Theme.Yolo.System." + m, "Theme.Yolo.Violet." + m)
-    v31 += style("Theme.Yolo.System." + m, "Theme.Thunderbird." + ("Light" if m == "Light" else "Dark"), system_roles(m))
+    day += style("Theme.Yolo.CalmSystem." + m, "Theme.Yolo.CalmViolet." + m)
+    v31 += style("Theme.Yolo.System." + m, base(m), system_roles(m))
+    v31 += style("Theme.Yolo.CalmSystem." + m, base(m), {**calm.system_roles(m), **CALM_TEXT})
+names = accents + ["Calm" + n for n in accents]
 for n in names:
     day += style("Theme.Yolo.%s.DayNight" % n, "Theme.Yolo.%s.Light" % n)
     day += style("Theme.Yolo.%s.DayNightBlack" % n, "Theme.Yolo.%s.Light" % n)
@@ -104,12 +111,15 @@ internal class YoloThemes(
     @param:StyleRes val dayNightBlack: Int,
 ) {
     companion object {
-        fun of(accent: YoloAccent): YoloThemes = when (accent) {
+        fun of(accent: YoloAccent, material: Boolean): YoloThemes = if (material) calm(accent) else bright(accent)
 """)
-    for n in names:
+    for function, prefix in (("bright", ""), ("calm", "Calm")):
+      f.write("\n        private fun %s(accent: YoloAccent): YoloThemes = when (accent) {\n" % function)
+      for n in accents:
         f.write("            YoloAccent.%s -> YoloThemes(\n" % n)
         for m in ("Light", "Dark", "Black", "DayNight", "DayNightBlack"):
-            f.write("                R.style.Theme_Yolo_%s_%s,\n" % (n, m))
+            f.write("                R.style.Theme_Yolo_%s%s_%s,\n" % (prefix, n, m))
         f.write("            )\n\n")
-    f.seek(f.tell() - 1)
-    f.write("        }\n    }\n}\n")
+      f.seek(f.tell() - 1)
+      f.write("        }\n")
+    f.write("    }\n}\n")

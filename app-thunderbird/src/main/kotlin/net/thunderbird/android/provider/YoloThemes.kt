@@ -13,7 +13,9 @@ internal class YoloThemes(
     @param:StyleRes val dayNightBlack: Int,
 ) {
     companion object {
-        fun of(accent: YoloAccent): YoloThemes = when (accent) {
+        fun of(accent: YoloAccent, material: Boolean): YoloThemes = if (material) calm(accent) else bright(accent)
+
+        private fun bright(accent: YoloAccent): YoloThemes = when (accent) {
             YoloAccent.Violet -> YoloThemes(
                 R.style.Theme_Yolo_Violet_Light,
                 R.style.Theme_Yolo_Violet_Dark,
@@ -116,6 +118,112 @@ internal class YoloThemes(
                 R.style.Theme_Yolo_System_Black,
                 R.style.Theme_Yolo_System_DayNight,
                 R.style.Theme_Yolo_System_DayNightBlack,
+            )
+        }
+
+        private fun calm(accent: YoloAccent): YoloThemes = when (accent) {
+            YoloAccent.Violet -> YoloThemes(
+                R.style.Theme_Yolo_CalmViolet_Light,
+                R.style.Theme_Yolo_CalmViolet_Dark,
+                R.style.Theme_Yolo_CalmViolet_Black,
+                R.style.Theme_Yolo_CalmViolet_DayNight,
+                R.style.Theme_Yolo_CalmViolet_DayNightBlack,
+            )
+
+            YoloAccent.Indigo -> YoloThemes(
+                R.style.Theme_Yolo_CalmIndigo_Light,
+                R.style.Theme_Yolo_CalmIndigo_Dark,
+                R.style.Theme_Yolo_CalmIndigo_Black,
+                R.style.Theme_Yolo_CalmIndigo_DayNight,
+                R.style.Theme_Yolo_CalmIndigo_DayNightBlack,
+            )
+
+            YoloAccent.Ocean -> YoloThemes(
+                R.style.Theme_Yolo_CalmOcean_Light,
+                R.style.Theme_Yolo_CalmOcean_Dark,
+                R.style.Theme_Yolo_CalmOcean_Black,
+                R.style.Theme_Yolo_CalmOcean_DayNight,
+                R.style.Theme_Yolo_CalmOcean_DayNightBlack,
+            )
+
+            YoloAccent.Forest -> YoloThemes(
+                R.style.Theme_Yolo_CalmForest_Light,
+                R.style.Theme_Yolo_CalmForest_Dark,
+                R.style.Theme_Yolo_CalmForest_Black,
+                R.style.Theme_Yolo_CalmForest_DayNight,
+                R.style.Theme_Yolo_CalmForest_DayNightBlack,
+            )
+
+            YoloAccent.Lime -> YoloThemes(
+                R.style.Theme_Yolo_CalmLime_Light,
+                R.style.Theme_Yolo_CalmLime_Dark,
+                R.style.Theme_Yolo_CalmLime_Black,
+                R.style.Theme_Yolo_CalmLime_DayNight,
+                R.style.Theme_Yolo_CalmLime_DayNightBlack,
+            )
+
+            YoloAccent.Amber -> YoloThemes(
+                R.style.Theme_Yolo_CalmAmber_Light,
+                R.style.Theme_Yolo_CalmAmber_Dark,
+                R.style.Theme_Yolo_CalmAmber_Black,
+                R.style.Theme_Yolo_CalmAmber_DayNight,
+                R.style.Theme_Yolo_CalmAmber_DayNightBlack,
+            )
+
+            YoloAccent.Orange -> YoloThemes(
+                R.style.Theme_Yolo_CalmOrange_Light,
+                R.style.Theme_Yolo_CalmOrange_Dark,
+                R.style.Theme_Yolo_CalmOrange_Black,
+                R.style.Theme_Yolo_CalmOrange_DayNight,
+                R.style.Theme_Yolo_CalmOrange_DayNightBlack,
+            )
+
+            YoloAccent.Pink -> YoloThemes(
+                R.style.Theme_Yolo_CalmPink_Light,
+                R.style.Theme_Yolo_CalmPink_Dark,
+                R.style.Theme_Yolo_CalmPink_Black,
+                R.style.Theme_Yolo_CalmPink_DayNight,
+                R.style.Theme_Yolo_CalmPink_DayNightBlack,
+            )
+
+            YoloAccent.Cherry -> YoloThemes(
+                R.style.Theme_Yolo_CalmCherry_Light,
+                R.style.Theme_Yolo_CalmCherry_Dark,
+                R.style.Theme_Yolo_CalmCherry_Black,
+                R.style.Theme_Yolo_CalmCherry_DayNight,
+                R.style.Theme_Yolo_CalmCherry_DayNightBlack,
+            )
+
+            YoloAccent.Orchid -> YoloThemes(
+                R.style.Theme_Yolo_CalmOrchid_Light,
+                R.style.Theme_Yolo_CalmOrchid_Dark,
+                R.style.Theme_Yolo_CalmOrchid_Black,
+                R.style.Theme_Yolo_CalmOrchid_DayNight,
+                R.style.Theme_Yolo_CalmOrchid_DayNightBlack,
+            )
+
+            YoloAccent.Graphite -> YoloThemes(
+                R.style.Theme_Yolo_CalmGraphite_Light,
+                R.style.Theme_Yolo_CalmGraphite_Dark,
+                R.style.Theme_Yolo_CalmGraphite_Black,
+                R.style.Theme_Yolo_CalmGraphite_DayNight,
+                R.style.Theme_Yolo_CalmGraphite_DayNightBlack,
+            )
+
+            YoloAccent.Sky -> YoloThemes(
+                R.style.Theme_Yolo_CalmSky_Light,
+                R.style.Theme_Yolo_CalmSky_Dark,
+                R.style.Theme_Yolo_CalmSky_Black,
+                R.style.Theme_Yolo_CalmSky_DayNight,
+                R.style.Theme_Yolo_CalmSky_DayNightBlack,
+            )
+
+            YoloAccent.System -> YoloThemes(
+                R.style.Theme_Yolo_CalmSystem_Light,
+                R.style.Theme_Yolo_CalmSystem_Dark,
+                R.style.Theme_Yolo_CalmSystem_Black,
+                R.style.Theme_Yolo_CalmSystem_DayNight,
+                R.style.Theme_Yolo_CalmSystem_DayNightBlack,
             )
         }
     }

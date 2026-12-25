@@ -18,6 +18,7 @@ internal object YoloShapes {
 
     /** The line around cards: ink on light, almost white on dark. */
     fun outline(view: View, shape: GradientDrawable) {
+        if (YoloPrefs.material) return
         val width = (2 * view.resources.displayMetrics.density).toInt()
         shape.setStroke(width, MaterialColors.getColor(view, com.google.android.material.R.attr.colorOnSurface))
     }

@@ -17,8 +17,8 @@ android {
         applicationId = "org.pyfold.yolomail"
         testApplicationId = "org.pyfold.yolomail.tests"
 
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
 
         buildConfigField("String", "CLIENT_INFO_APP_NAME", "\"YoloMail\"")
     }

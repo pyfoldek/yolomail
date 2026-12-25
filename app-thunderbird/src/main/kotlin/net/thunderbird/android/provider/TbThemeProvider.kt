@@ -6,7 +6,7 @@ import org.pyfold.yolomail.core.YoloPrefs
 
 /** Picks the generated theme that matches the accent colour and the pure black setting. */
 internal class TbThemeProvider : ThemeProvider {
-    private val themes get() = YoloThemes.of(YoloPrefs.accent)
+    private val themes get() = YoloThemes.of(YoloPrefs.accent, YoloPrefs.material)
 
     override val appThemeResourceId
         get() = if (YoloPrefs.pureBlack) themes.dayNightBlack else themes.dayNight

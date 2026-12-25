@@ -6,6 +6,7 @@ import com.fsck.k9.K9
 import net.thunderbird.app.common.FeatureFlagApplication
 import org.koin.android.ext.android.inject
 import org.koin.core.module.Module
+import net.thunderbird.components.ui.bolt.atom.Outline
 import org.pyfold.yolomail.core.YoloPrefs
 
 class ThunderbirdApp : FeatureFlagApplication() {
@@ -19,6 +20,7 @@ class ThunderbirdApp : FeatureFlagApplication() {
     override fun attachBaseContext(base: Context?) {
         // Before anything else: themes, the app lock and privacy features depend on these settings.
         base?.let { YoloPrefs.init(it) }
+        Outline.isVisible = !YoloPrefs.material
         super.attachBaseContext(base)
     }
 
