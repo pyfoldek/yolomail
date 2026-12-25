@@ -1,0 +1,32 @@
+# Release APK without a key: it is signed on the Mac.
+name: Unsigned release
+
+on:
+  push:
+    branches: [unsigned]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/disk-cleanup
+      - uses: ./.github/actions/setup-gradle
+      - name: Limit memory
+        run: |
+          mkdir -p ~/.gradle
+          cat >> ~/.gradle/gradle.properties <<'PROPS'
+          org.gradle.workers.max=2
+          org.gradle.jvmargs=-Xmx5g -XX:MaxMetaspaceSize=1200m -Dfile.encoding=UTF-8 -XX:+UseParallelGC
+          PROPS
+      - run: ./gradlew --no-daemon :app-thunderbird:assembleFossRelease -Pci=true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: out
+          path: app-thunderbird/build/outputs/apk/foss/release/*.apk
+          if-no-files-found: error
